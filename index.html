@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CJK Building — Durban Building Contractors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="atmosphere"></div>
+<canvas id="particles"></canvas>
+
+<span class="corner-mark tl">CJK · DBN</span>
+<span class="corner-mark br">EST. DURBAN</span>
+
+<!-- NAV -->
+<div class="navwrap">
+  <div class="navpill">
+    <span class="brandmark"><img src="images/logo-nav.png" alt="CJK Building logo"><span>CJK</span></span>
+    <a href="#" class="navlink" data-page="home">Home</a>
+    <a href="#" class="navlink" data-page="projects">Projects</a>
+    <a href="#" class="navlink" data-page="gallery">Gallery</a>
+    <a href="#" class="navlink" data-page="services">Services</a>
+    <a href="#" class="navlink" data-page="about">About</a>
+    <a href="#" class="navlink" data-page="contact">Contact</a>
+    <a href="#" class="navlink cta" data-page="quote">Get a Quote</a>
+  </div>
+  <button class="navburger accountburger" id="accountBtn" data-page="account" aria-label="Account">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F5F6FA" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+  </button>
+</div>
+<button class="navburger" id="burgerBtn" aria-label="Open menu"><span></span></button>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mclose" id="mcloseBtn">CLOSE ✕</button>
+  <a href="#" class="navlink" data-page="home">Home</a>
+  <a href="#" class="navlink" data-page="projects">Projects</a>
+  <a href="#" class="navlink" data-page="gallery">Gallery</a>
+  <a href="#" class="navlink" data-page="services">Services</a>
+  <a href="#" class="navlink" data-page="about">About</a>
+  <a href="#" class="navlink" data-page="contact">Contact</a>
+  <a href="#" class="navlink" data-page="account">Account</a>
+  <a href="#" class="navlink" data-page="quote" style="color:var(--blue-light);">Get a Quote</a>
+</div>
+
+<!-- Bottom quick UI (shown on home) -->
+<div class="floating-ui left" id="fuiLeft">
+  <a class="fui-circle" href="tel:+27713439045" aria-label="Call CJK Building">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F5F6FA" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+  <a class="fui-circle" href="https://wa.me/27713439045" target="_blank" rel="noopener" aria-label="WhatsApp CJK Building">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="#F5F6FA"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.33 5L2 22l5.2-1.36a9.94 9.94 0 0 0 4.84 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm5.84 14.24c-.25.7-1.45 1.33-2 1.42-.51.08-1.15.11-1.86-.12-.43-.13-.98-.32-1.69-.62-2.97-1.28-4.9-4.27-5.05-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.75.83 2.05.98.3.15.5.22.57.35.08.13.08.75-.17 1.45z"/></svg>
+  </a>
+  <span class="fui-text">CALL / WHATSAPP</span>
+</div>
+<div class="floating-ui right" id="fuiRight">
+  <div class="fui-circle" title="5.0 Google rating from 4 reviews" style="font-size:9px; font-weight:700; color:var(--blue-light); font-family:var(--sans);">5.0</div>
+  <span class="fui-text">© 2026 CJK</span>
+</div>
+
+<!-- ================= HOME ================= -->
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-label">Durban · Building Contractors &amp; Property Maintenance</div>
+    <h1 class="hero-title">Where Durban<br><em>Builds Well.</em></h1>
+    <p class="hero-sub">CJK Building carries out residential, commercial and industrial construction, renovation and insurance-repair work across Durban and the KwaZulu-Natal coast.</p>
+    <div class="hero-actions">
+      <button class="orb-cta" id="heroCta" aria-label="View our work">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </button>
+      <a class="text-cta" data-page="contact" href="#">Request a Quote</a>
+    </div>
+
+    <div class="scene" id="scene">
+      <div class="orbit-card card-p1" data-project="heritage"><img src="images/card-heritage.jpg" alt="Berea heritage restoration"><span class="oc-label">Heritage Restoration</span></div>
+      <div class="orbit-card card-p2" data-project="terrazzo"><img src="images/card-terrazzo.jpg" alt="Kitchen renovation"><span class="oc-label">Kitchen Fit-Outs</span></div>
+      <div class="orbit-card card-p3" data-project="marblebath"><img src="images/card-marblebath.jpg" alt="Marble bathroom renovation"><span class="oc-label">Bathroom Fit-Outs</span></div>
+      <div class="orbit-card card-p4" data-project="family"><img src="images/card-family.jpg" alt="Living and entertainment space"><span class="oc-label">Living Spaces</span></div>
+      <div class="orbit-card card-p5" data-project="aquakitchen"><img src="images/card-aquakitchen.jpg" alt="Aqua-toned kitchen renovation"><span class="oc-label">Aqua Interiors</span></div>
+
+      <div class="center-card" id="centerCard" data-project="seaview">
+        <img src="images/hero-seaview.jpg" alt="Sea-view residence renovation with pool">
+        <div class="cc-meta"><div class="n">01 — FEATURED</div><div class="t">Sea-View Residence</div></div>
+      </div>
+    </div>
+
+    <div class="scroll-cue"><div class="mouse"></div><span>Scroll to explore</span></div>
+    <div class="drag-hint">Click + drag to look around</div>
+  </div>
+
+  <!-- Statement -->
+  <div class="section reveal">
+    <div class="section-inner">
+      <p class="statement">Every property is different. <span class="muted">Our approach to industrial, commercial and residential work stays the same — plan carefully, build precisely, finish properly.</span></p>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- Services teaser -->
+  <div class="section reveal">
+    <div class="section-inner">
+      <div class="section-head">
+        <h2 class="section-title">What We Service</h2>
+        <a class="section-link" data-page="services" href="#">All Services →</a>
+      </div>
+      <div class="service-list">
+        <div class="service-row"><span class="service-num">01</span><div><div class="service-name">Industrial Properties</div></div><span class="service-arrow">→</span></div>
+        <div class="service-row"><span class="service-num">02</span><div><div class="service-name">Commercial Properties</div></div><span class="service-arrow">→</span></div>
+        <div class="service-row"><span class="service-num">03</span><div><div class="service-name">Residential Properties</div></div><span class="service-arrow">→</span></div>
+        <div class="service-row"><span class="service-num">04</span><div><div class="service-name">Insurance Claims &amp; Repairs</div></div><span class="service-arrow">→</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full width band -->
+  <div class="band reveal">
+    <img src="images/gallery-seaview-4.jpg" alt="Interior living space with sea view">
+    <div class="band-caption">Sea-View Residence — Durban Coast</div>
+  </div>
+
+  <!-- Project teaser grid -->
+  <div class="section reveal">
+    <div class="section-inner">
+      <div class="section-head">
+        <h2 class="section-title">Selected Work</h2>
+        <a class="section-link" data-page="projects" href="#">View All Projects →</a>
+      </div>
+      <div class="teaser-grid">
+        <div class="teaser-item wide" data-project="heritage"><img src="images/gallery-heritage-3.jpg" alt="Heritage restoration stairwell"><span class="ti-tag">Heritage Restoration</span></div>
+        <div class="teaser-item" data-project="marblebath"><img src="images/card-marblebath.jpg" alt="Marble bathroom"><span class="ti-tag">Bathroom Fit-Outs</span></div>
+        <div class="teaser-item" data-project="terrazzo"><img src="images/gallery-kitchen-bath-3.jpg" alt="Kitchen renovation"><span class="ti-tag">Kitchen Fit-Outs</span></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- Rating -->
+  <div class="section reveal">
+    <div class="section-inner rating-block">
+      <div class="rating-num" data-final="5.0" data-suffix="">0.0</div>
+      <div class="rating-meta">
+        <div class="stars">★★★★★</div>
+        <p>Rated 5.0 on Google from clients across Durban. One recent review said they wouldn't trust anyone else with their construction work and described the team as affordable and reliable; another noted the crew's professionalism and punctuality.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="section reveal">
+    <div class="section-inner">
+      <div class="cta-band">
+        <h3>Have a project<br>in mind?</h3>
+        <a class="btn solid" data-page="contact" href="#">Request a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="page" id="page-projects">
+  <div class="page-hero-title">
+    <div class="eyebrow">Selected Work</div>
+    <h1>Projects &amp; Renovations</h1>
+    <p>A cross-section of recent residential and interior work across Durban and the KwaZulu-Natal coast — full home renovations, heritage restoration, and kitchen and bathroom fit-outs.</p>
+  </div>
+  <div class="project-index" id="projectIndex"></div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="page" id="page-services">
+  <div class="page-hero-title">
+    <div class="eyebrow">What We Do</div>
+    <h1>Services</h1>
+    <p>CJK Building services industrial, commercial and residential properties across Durban, including insurance-related repair work.</p>
+  </div>
+  <div class="section-inner" style="max-width:1280px;margin:0 auto;padding:0 var(--sp-4) var(--sp-8);">
+    <div class="service-list">
+      <div class="service-row">
+        <span class="service-num">01</span>
+        <div><div class="service-name">Industrial Properties</div><div class="service-desc">Construction, maintenance and repair work for warehouses, factories and industrial sites, carried out around live operations where required.</div></div>
+        <span class="service-arrow" data-page="contact">→</span>
+      </div>
+      <div class="service-row">
+        <span class="service-num">02</span>
+        <div><div class="service-name">Commercial Properties</div><div class="service-desc">Fit-outs, renovations and structural work for offices, retail and other commercial premises.</div></div>
+        <span class="service-arrow" data-page="contact">→</span>
+      </div>
+      <div class="service-row">
+        <span class="service-num">03</span>
+        <div><div class="service-name">Residential Properties</div><div class="service-desc">Full home renovations, kitchen and bathroom fit-outs, additions and general building work for houses and apartments.</div></div>
+        <span class="service-arrow" data-page="contact">→</span>
+      </div>
+      <div class="service-row">
+        <span class="service-num">04</span>
+        <div><div class="service-name">Insurance Claims &amp; Repairs</div><div class="service-desc">Repair and restoration work carried out in connection with insurance claims, from assessment through to completion.</div></div>
+        <span class="service-arrow" data-page="contact">→</span>
+      </div>
+    </div>
+  </div>
+  <div class="band reveal">
+    <img src="images/gallery-heritage-5.jpg" alt="Kitchen renovation detail">
+  </div>
+  <div class="section reveal">
+    <div class="section-inner">
+      <div class="cta-band">
+        <h3>Tell us about<br>your property.</h3>
+        <a class="btn solid" data-page="contact" href="#">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" id="page-about">
+  <div class="page-hero-title">
+    <div class="eyebrow">About CJK Building</div>
+    <h1>Built on the Ground, Not the Brochure.</h1>
+  </div>
+  <div class="section-inner" style="max-width:1280px;margin:0 auto;padding:0 var(--sp-4) var(--sp-8);">
+    <div class="about-grid">
+      <div class="about-photo"><img src="images/gallery-heritage-1.jpg" alt="Patterned tile bathroom renovation"></div>
+      <div>
+        <p class="statement" style="font-size:clamp(22px,3vw,34px);">CJK Building is a Durban-based contractor working across industrial, commercial and residential properties.</p>
+        <p style="color:var(--grey-muted); line-height:1.75; font-size:15px; max-width:56ch; margin-top:var(--sp-4);">
+          The work ranges from full home renovations and heritage restorations to kitchen and bathroom fit-outs, general maintenance and insurance-related repairs. Projects are based in Durban and along the KwaZulu-Natal coast, for private homeowners, commercial tenants and industrial sites alike.
+        </p>
+        <p style="color:var(--grey-muted); line-height:1.75; font-size:15px; max-width:56ch; margin-top:var(--sp-4);">
+          CJK Building is contactable directly by phone, WhatsApp or email — there's no call centre or account manager between you and the person doing the work.
+        </p>
+        <div class="stat-grid">
+          <div><div class="stat-num" data-final="5.0" data-suffix="★">0.0★</div><div class="stat-label">Google Rating</div></div>
+          <div><div class="stat-num" data-final="4" data-suffix="+">0+</div><div class="stat-label">Property Types Serviced</div></div>
+          <div><div class="stat-num">KZN</div><div class="stat-label">Durban &amp; Coastal Region</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="band reveal">
+    <img src="images/gallery-seaview-5.jpg" alt="Renovated living space overlooking the sea">
+    <div class="band-caption">Sea-View Residence — Durban Coast</div>
+  </div>
+  <div class="section reveal">
+    <div class="section-inner">
+      <div class="quote">"Wouldn't trust anyone else with anything construction related." — a Google review</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" id="page-contact">
+  <div class="page-hero-title">
+    <div class="eyebrow">Get In Touch</div>
+    <h1>Let's Talk About<br>Your Property.</h1>
+    <p>Call, WhatsApp or email directly — or use the quote form for a written brief of the job.</p>
+  </div>
+  <div class="section" style="padding-top:0;">
+    <div class="section-inner" style="max-width:720px;">
+      <a class="contact-line" href="tel:+27713439045">
+        <span class="cl-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F5F6FA" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <span class="cl-text"><div class="cl-label">Phone</div><div class="cl-value">071 343 9045</div></span>
+      </a>
+      <a class="contact-line" href="https://wa.me/27713439045" target="_blank" rel="noopener">
+        <span class="cl-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F5F6FA"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.33 5L2 22l5.2-1.36a9.94 9.94 0 0 0 4.84 1.23h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm5.84 14.24c-.25.7-1.45 1.33-2 1.42-.51.08-1.15.11-1.86-.12-.43-.13-.98-.32-1.69-.62-2.97-1.28-4.9-4.27-5.05-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.75.83 2.05.98.3.15.5.22.57.35.08.13.08.75-.17 1.45z"/></svg></span>
+        <span class="cl-text"><div class="cl-label">WhatsApp</div><div class="cl-value">071 343 9045</div></span>
+      </a>
+      <a class="contact-line" href="mailto:christo@cjkbuilding.co.za">
+        <span class="cl-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F5F6FA" stroke-width="1.8"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg></span>
+        <span class="cl-text"><div class="cl-label">Email</div><div class="cl-value">christo@cjkbuilding.co.za</div></span>
+      </a>
+      <a class="contact-line" href="https://www.google.com/maps/search/?api=1&query=29+Forsdick+Rd%2C+Carrington+Heights%2C+Durban%2C+4001" target="_blank" rel="noopener">
+        <span class="cl-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F5F6FA" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span class="cl-text"><div class="cl-label">Address</div><div class="cl-value">29 Forsdick Rd, Carrington Heights, Durban, 4001</div></span>
+      </a>
+
+      <div class="map-block">
+        <a href="https://www.google.com/maps/search/?api=1&query=29+Forsdick+Rd%2C+Carrington+Heights%2C+Durban%2C+4001" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+      </div>
+
+      <div class="cta-band" style="margin-top:var(--sp-7); text-align:left; display:flex; align-items:center; justify-content:space-between; gap:var(--sp-4); flex-wrap:wrap;">
+        <h3 style="font-size:clamp(22px,3vw,32px); margin:0;">Prefer to write it down?</h3>
+        <a class="btn accent" data-page="quote" href="#">Request a Quote →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUOTE ================= -->
+<section class="page" id="page-quote">
+  <div class="section" style="padding-top:calc(var(--sp-8) + env(safe-area-inset-top,0px));">
+    <div class="section-inner" style="max-width:640px;">
+      <div class="eyebrow">Request a Quote</div>
+      <h1 style="font-family:var(--serif); font-weight:500; font-size:clamp(34px,5vw,56px); margin-bottom:var(--sp-5);">Tell Us About<br>the Job.</h1>
+      <div class="form-panel">
+        <p class="fp-sub">Fill this in and it'll open a pre-filled email to send us — no account needed, though signing in will prefill your details.</p>
+        <form id="quoteForm">
+          <div class="field-row">
+            <div class="field"><label for="qName">Name</label><input type="text" id="qName" required></div>
+            <div class="field"><label for="qPhone">Phone</label><input type="tel" id="qPhone" required></div>
+          </div>
+          <div class="field"><label for="qEmail">Email (optional)</label><input type="email" id="qEmail"></div>
+          <div class="field">
+            <label for="qType">Property Type</label>
+            <select id="qType">
+              <option>Residential</option>
+              <option>Commercial</option>
+              <option>Industrial</option>
+              <option>Insurance Claim / Repair</option>
+            </select>
+          </div>
+          <div class="field"><label for="qMsg">Tell us about the job</label><textarea id="qMsg" required></textarea></div>
+          <button type="submit" class="btn accent" style="width:100%; justify-content:center; border:none;">Send Request →</button>
+          <p class="form-note">This opens your email app with the details filled in and addressed to christo@cjkbuilding.co.za. Prefer WhatsApp? <a href="https://wa.me/27713439045" target="_blank" rel="noopener" style="color:var(--blue-light);">Message us there instead</a>.</p>
+          <div class="form-success" id="formSuccess">Your email app should now be open with your request ready to send. If nothing opened, WhatsApp or call us directly instead.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="page" id="page-gallery">
+  <div class="page-hero-title">
+    <div class="eyebrow">Photo Gallery</div>
+    <h1>All Our Work.</h1>
+    <p>Every image here is from a real CJK Building job across Durban and the KwaZulu-Natal coast. Tap any photo to view it larger.</p>
+  </div>
+  <div class="section" style="padding-top:0;">
+    <div class="section-inner">
+      <div class="gallery-filters" id="galleryFilters"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACCOUNT ================= -->
+<section class="page" id="page-account">
+  <div class="page-hero-title" style="text-align:center; margin:0 auto; padding-bottom:var(--sp-4);">
+    <div class="eyebrow" style="justify-content:center; display:block;">Your Account</div>
+    <h1>Sign In or Sign Up</h1>
+  </div>
+  <div class="account-wrap">
+    <div class="account-note">
+      This is a simple, lightweight account area built into the page itself — your details are stored only in this browser, on this device, and are never sent to or visible to CJK Building. It's here so returning visitors can save their details for faster quote requests. For an actual enquiry, always use <a href="#" data-page="quote" style="color:var(--blue-light);">Request a Quote</a> or <a href="#" data-page="contact" style="color:var(--blue-light);">Contact</a>.
+    </div>
+
+    <div id="loggedOutView">
+      <div class="tab-switch">
+        <button class="tab-btn active" data-tab="login">Log In</button>
+        <button class="tab-btn" data-tab="signup">Sign Up</button>
+      </div>
+
+      <form class="auth-form active" id="loginForm">
+        <div class="field"><label for="liEmail">Email</label><input type="email" id="liEmail" required></div>
+        <div class="field"><label for="liPass">Password</label><input type="password" id="liPass" required></div>
+        <div class="form-error" id="loginError">No account found with those details on this device.</div>
+        <button type="submit" class="btn accent" style="width:100%; justify-content:center; border:none;">Log In →</button>
+      </form>
+
+      <form class="auth-form" id="signupForm">
+        <div class="field"><label for="suName">Name</label><input type="text" id="suName" required></div>
+        <div class="field"><label for="suEmail">Email</label><input type="email" id="suEmail" required></div>
+        <div class="field"><label for="suPass">Password</label><input type="password" id="suPass" required minlength="4"></div>
+        <div class="form-error" id="signupError">That email is already registered on this device.</div>
+        <button type="submit" class="btn accent" style="width:100%; justify-content:center; border:none;">Create Account →</button>
+      </form>
+    </div>
+
+    <div id="loggedInView" style="display:none;">
+      <div class="account-panel">
+        <div class="account-avatar" id="accountInitial">C</div>
+        <div style="font-family:var(--serif); font-size:22px;" id="accountWelcome">Welcome back.</div>
+        <p style="color:var(--grey-muted); font-size:13px; margin:var(--sp-3) 0 var(--sp-5);">Your name and email will now prefill automatically on the quote form.</p>
+        <a class="btn ghost" data-page="quote" href="#" style="margin-right:10px;">Request a Quote</a>
+        <button class="btn ghost" id="logoutBtn">Log Out</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="images/logo-footer.png" alt="CJK Building logo">
+        <div>
+          <div class="fb-word">CJK<br>Building</div>
+          <div class="fb-tagline">Building your vision…</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#" class="navlink" data-page="home">Home</a>
+        <a href="#" class="navlink" data-page="projects">Projects</a>
+        <a href="#" class="navlink" data-page="gallery">Gallery</a>
+        <a href="#" class="navlink" data-page="services">Services</a>
+        <a href="#" class="navlink" data-page="about">About</a>
+        <a href="#" class="navlink" data-page="contact">Contact</a>
+        <a href="#" class="navlink" data-page="quote">Get a Quote</a>
+        <a href="#" class="navlink" data-page="account">Account</a>
+      </div>
+      <div class="footer-social">
+        <a class="social-circle" href="https://web.facebook.com/CJKbuilding" target="_blank" rel="noopener" aria-label="CJK Building on Facebook">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#F5F6FA"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg>
+        </a>
+        <a class="social-circle" href="https://www.instagram.com/cjk_building/" target="_blank" rel="noopener" aria-label="CJK Building on Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F5F6FA" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Silver Solutions t/a CJK Building · Durban, South Africa</span>
+      <span class="fb-right">
+        <a href="tel:+27713439045">071 343 9045</a>
+        <a href="mailto:christo@cjkbuilding.co.za">christo@cjkbuilding.co.za</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= PROJECT DETAIL OVERLAY ================= -->
+<div class="detail-overlay" id="detailOverlay">
+  <button class="detail-close" id="detailClose">✕</button>
+  <div class="detail-hero">
+    <img id="dHeroImg" src="" alt="">
+    <div class="dh-info">
+      <div class="dh-num" id="dNum"></div>
+      <h2 id="dTitle"></h2>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="detail-meta-grid">
+      <div><div class="dm-label">Location</div><div class="dm-value" id="dLocation"></div></div>
+      <div><div class="dm-label">Type</div><div class="dm-value" id="dType"></div></div>
+      <div><div class="dm-label">Status</div><div class="dm-value" id="dStatus"></div></div>
+    </div>
+    <p class="detail-desc" id="dDesc"></p>
+    <div class="detail-gallery" id="dGallery"></div>
+  </div>
+</div>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <img id="lightboxImg" src="" alt="Enlarged photo">
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
